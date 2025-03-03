@@ -1,6 +1,9 @@
 LOCAL_PATH := $(call my-dir)
 
-SERVICE_PATH=$(LOCAL_PATH)/service
+
+ADLA_MAKEFILES += $(LOCAL_PATH)/ta/Android.mk
 ifeq ($(BOARD_ADLA_SERVICE_ENABLE), true)
-include $(SERVICE_PATH)/Android.mk
+ADLA_MAKEFILES += $(LOCAL_PATH)/service/Android.mk
 endif
+
+include $(ADLA_MAKEFILES)
