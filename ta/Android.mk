@@ -8,23 +8,23 @@ ifneq ($(PLATFORM_TDK_VERSION), 24)
 	else
 		LOCAL_TA := v3/dev/$(BOARD_AML_SOC_TYPE)/$(TA_UUID)$(TA_SUFFIX)
 	endif
-endif
 
-include $(CLEAR_VARS)
-LOCAL_SRC_FILES := $(LOCAL_TA)
-LOCAL_MODULE := $(TA_UUID)
-LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0 legacy_by_exception_only legacy_proprietary
-LOCAL_LICENSE_CONDITIONS := by_exception_only notice restricted proprietary by_exception_only
-LOCAL_MODULE_SUFFIX := $(TA_SUFFIX)
-LOCAL_STRIP_MODULE := false
-LOCAL_MODULE_CLASS := SHARED_LIBRARIES
-LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/lib/teetz
-include $(BUILD_PREBUILT)
-include $(CLEAR_VARS)
-LOCAL_MODULE := tee_adla_ta
-LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0 legacy_by_exception_only legacy_proprietary
-LOCAL_LICENSE_CONDITIONS := by_exception_only notice restricted proprietary by_exception_only
-LOCAL_MODULE_TAGS := optional
-LOCAL_MODULE_CLASS := SHARED_LIBRARIES
-LOCAL_REQUIRED_MODULES := $(TA_UUID)
-include $(BUILD_PHONY_PACKAGE)
+	include $(CLEAR_VARS)
+	LOCAL_SRC_FILES := $(LOCAL_TA)
+	LOCAL_MODULE := $(TA_UUID)
+	LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0 legacy_by_exception_only legacy_proprietary
+	LOCAL_LICENSE_CONDITIONS := by_exception_only notice restricted proprietary by_exception_only
+	LOCAL_MODULE_SUFFIX := $(TA_SUFFIX)
+	LOCAL_STRIP_MODULE := false
+	LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+	LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/lib/teetz
+	include $(BUILD_PREBUILT)
+	include $(CLEAR_VARS)
+	LOCAL_MODULE := tee_adla_ta
+	LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0 legacy_by_exception_only legacy_proprietary
+	LOCAL_LICENSE_CONDITIONS := by_exception_only notice restricted proprietary by_exception_only
+	LOCAL_MODULE_TAGS := optional
+	LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+	LOCAL_REQUIRED_MODULES := $(TA_UUID)
+	include $(BUILD_PHONY_PACKAGE)
+endif
