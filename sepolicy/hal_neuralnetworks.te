@@ -1,0 +1,27 @@
+type hal_neuralnetworks_default, domain;
+type hal_neuralnetworks_default_exec, exec_type, vendor_file_type, file_type;
+
+
+init_daemon_domain(hal_neuralnetworks_default)
+
+hal_server_domain(hal_neuralnetworks_default, hal_neuralnetworks)
+
+
+hal_client_domain(hal_neuralnetworks_default, hal_allocator)
+hal_client_domain(hal_neuralnetworks_default, hal_graphics_allocator)
+
+
+allow hal_neuralnetworks_default nn_device:chr_file rw_file_perms;
+allow hal_neuralnetworks_default gpu_device:chr_file rw_file_perms;
+
+
+# allow hwc to access nn:
+allow hal_graphics_composer_default nn_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default nn_data_file:dir create_dir_perms;
+allow hal_graphics_composer_default nn_data_file:file create_file_perms;
+
+# allow test app to access nn data:
+allow platform_app nn_data_file:dir create_dir_perms;
+allow platform_app nn_data_file:file create_file_perms;
+
+allow hal_neuralnetworks_default system_data_file:file { getattr read map };

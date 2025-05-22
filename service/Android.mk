@@ -66,18 +66,27 @@ LOCAL_SHARED_LIBRARIES := \
 ifeq ($(shell test $(PLATFORM_SDK_VERSION) -ge 34 && echo OK),OK)
 LOCAL_SHARED_LIBRARIES += libbinder_ndk
 LOCAL_PREBUILT_MODULE_FILE   := $(SERVICE_PATH)/android.hardware.neuralnetworks-service-aidl-driver
-LOCAL_MODULE      := android.hardware.neuralnetworks-service-aidl-driver
-LOCAL_INIT_RC := android.hardware.neuralnetworks-service-adla-all.rc
+LOCAL_MODULE          := android.hardware.neuralnetworks-service-aidl-driver
+LOCAL_INIT_RC         := android.hardware.neuralnetworks-service-adla-all.rc
+LOCAL_VINTF_FRAGMENTS := neuralnetworks-service-aidl.xml
 else
 
 LOCAL_PREBUILT_MODULE_FILE   := $(SERVICE_PATH)/android.hardware.neuralnetworks@1.3-service-aml-driver
-LOCAL_MODULE      := android.hardware.neuralnetworks@1.3-service-aml-driver
-LOCAL_INIT_RC := android.hardware.neuralnetworks@1.3-service-aml-driver.rc
+LOCAL_MODULE          := android.hardware.neuralnetworks@1.3-service-aml-driver
+LOCAL_INIT_RC         := android.hardware.neuralnetworks@1.3-service-aml-driver.rc
+LOCAL_VINTF_FRAGMENTS := android.hardware.neuralnetworks@1.3-service-aml-driver.xml
 endif
 LOCAL_MODULE_CLASS := EXECUTABLES
-#LOCAL_CHECK_ELF_FILES := false
+
+# If has issue, prefer build-time error than runtime error, and also bring depended modules to build system
+# no need add to PRODUCT_PACKAGES
+LOCAL_CHECK_ELF_FILES := true
+
 LOCAL_LICENSE_KINDS := SPDX-license-identifier-Apache-2.0 SPDX-license-identifier-MIT
 LOCAL_LICENSE_CONDITIONS := notice
+
+
+
 
 
 ifeq ($(shell test $(PLATFORM_SDK_VERSION) -ge 26 && echo OK),OK)

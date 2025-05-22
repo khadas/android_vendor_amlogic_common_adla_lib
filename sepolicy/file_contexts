@@ -1,0 +1,4 @@
+/dev/adla[0-9]*                                                              u:object_r:nn_device:s0
+
+/vendor/bin/hw/android.hardware.neuralnetworks-service-aidl-driver          u:object_r:hal_neuralnetworks_default_exec:s0
+/data/vendor/nn(/.*)?                                                       u:object_r:nn_data_file:s0
