@@ -25,3 +25,7 @@ allow platform_app nn_data_file:dir create_dir_perms;
 allow platform_app nn_data_file:file create_file_perms;
 
 allow hal_neuralnetworks_default system_data_file:file { getattr read map };
+
+allow hal_neuralnetworks_default nn_data_file:dir create_dir_perms;
+allow hal_neuralnetworks_default nn_data_file:file create_file_perms;
+allow hal_neuralnetworks_default nn_data_file:chr_file r_file_perms;
