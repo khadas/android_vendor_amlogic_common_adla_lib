@@ -2,12 +2,8 @@ LOCAL_PATH := $(call my-dir)
 TA_UUID := 5dc33b6a-216d-4641-a834-b3f3aa1accb8
 TA_SUFFIX := .ta
 
-ifneq ($(PLATFORM_TDK_VERSION), 24)
-	ifeq ($(filter $(BOARD_AML_SOC_TYPE),S905X5 S905D5),)
-		LOCAL_TA := v3/signed/$(TA_UUID)$(TA_SUFFIX)
-	else
-		LOCAL_TA := v3/dev/$(BOARD_AML_SOC_TYPE)/$(TA_UUID)$(TA_SUFFIX)
-	endif
+ifneq ($(filter $(BOARD_AML_SOC_TYPE),S905X5 S905D5),)
+	LOCAL_TA := v3/dev/$(BOARD_AML_SOC_TYPE)/$(TA_UUID)$(TA_SUFFIX)
 
 	include $(CLEAR_VARS)
 	LOCAL_SRC_FILES := $(LOCAL_TA)
