@@ -1,1 +1,1 @@
-genfscon sysfs  /devices/platform/fe371000.adla/adla   u:object_r:sysfs_neuralnetworks:s0
+genfscon sysfs  /class/adla   u:object_r:sysfs_neuralnetworks:s0
