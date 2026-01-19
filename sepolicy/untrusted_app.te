@@ -1,2 +1,3 @@
 #allow app to access nn_device
 allow untrusted_app_all nn_device:chr_file rw_file_perms;
+allow untrusted_app_all adla_device:chr_file rw_file_perms;

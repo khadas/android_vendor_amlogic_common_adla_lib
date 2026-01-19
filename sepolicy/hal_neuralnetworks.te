@@ -12,6 +12,7 @@ hal_client_domain(hal_neuralnetworks_default, hal_graphics_allocator)
 
 
 allow hal_neuralnetworks_default nn_device:chr_file rw_file_perms;
+allow hal_neuralnetworks_default adla_device:chr_file rw_file_perms;
 allow hal_neuralnetworks_default gpu_device:chr_file rw_file_perms;
 
 
