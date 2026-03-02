@@ -18,6 +18,7 @@ allow hal_neuralnetworks_default gpu_device:chr_file rw_file_perms;
 
 # allow hwc to access nn:
 allow hal_graphics_composer_default nn_device:chr_file rw_file_perms;
+allow hal_graphics_composer_default adla_device:chr_file rw_file_perms;
 allow hal_graphics_composer_default nn_data_file:dir create_dir_perms;
 allow hal_graphics_composer_default nn_data_file:file create_file_perms;
 
