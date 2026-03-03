@@ -7,7 +7,7 @@ LOCAL_VENDOR_MODULE  := true
 endif
 
 ifeq ($(TARGET_ARCH), arm64)
-ifeq ($(shell test $(PLATFORM_SDK_VERSION) -eq 36 && echo OK),OK)
+ifeq ($(shell test $(PLATFORM_SDK_VERSION) -ge 36 && echo OK),OK)
 SERVICE_PATH=$(LOCAL_PATH)/w/service_64
 else
 ifeq ($(shell test $(PLATFORM_SDK_VERSION) -eq 34 && echo OK),OK)
@@ -21,7 +21,7 @@ endif
 endif
 endif
 else
-ifeq ($(shell test $(PLATFORM_SDK_VERSION) -eq 36 && echo OK),OK)
+ifeq ($(shell test $(PLATFORM_SDK_VERSION) -ge 36 && echo OK),OK)
 SERVICE_PATH=$(LOCAL_PATH)/w/service_32
 else
 ifeq ($(shell test $(PLATFORM_SDK_VERSION) -eq 34 && echo OK),OK)
