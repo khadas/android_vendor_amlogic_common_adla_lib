@@ -20,6 +20,8 @@ else ifeq ($(PRODUCT_DIR), t7_an400)
     BOARD_ADLA_SERVICE_ENABLE := true
 else ifeq ($(PRODUCT_DIR), anemone)
     BOARD_ADLA_SERVICE_ENABLE := true
+else ifeq ($(PRODUCT_DIR),akee)
+    BOARD_ADLA_SERVICE_ENABLE := true
 endif
 
 ifeq ($(BOARD_ADLA_SERVICE_ENABLE), true)
@@ -35,7 +37,9 @@ PRODUCT_PACKAGES += \
         libnndemo \
         libGPUsdk \
         libXNNPACKsdk \
-        libAmlTFDelegate
+        libAmlTFDelegate \
+	libcompiler_adla \
+	libllmsdk
 
 
 
