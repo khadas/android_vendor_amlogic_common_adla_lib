@@ -10,20 +10,6 @@
 #PRODUCT_CHIP_ID := ADLA_S6
 
 # PRODUCT_PACKAGES += android.hardware.neuralnetworks-service-aidl-driver
-BOARD_ADLA_SERVICE_ENABLE := False
-
-ifeq ($(PRODUCT_DIR), tyson)
-    BOARD_ADLA_SERVICE_ENABLE := true
-else ifeq ($(PRODUCT_DIR), raman)
-    BOARD_ADLA_SERVICE_ENABLE := true
-else ifeq ($(PRODUCT_DIR), t7_an400)
-    BOARD_ADLA_SERVICE_ENABLE := true
-else ifeq ($(PRODUCT_DIR), anemone)
-    BOARD_ADLA_SERVICE_ENABLE := true
-else ifeq ($(PRODUCT_DIR),akee)
-    BOARD_ADLA_SERVICE_ENABLE := true
-endif
-
 ifeq ($(BOARD_ADLA_SERVICE_ENABLE), true)
     PRODUCT_PACKAGES += android.hardware.neuralnetworks-service-aidl-driver
 endif
